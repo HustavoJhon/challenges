@@ -27,6 +27,9 @@ Una entrada por evento, escrita la misma semana.
 
 ## Stellar AI Lab, Cusco 2026
 
-[Evento](https://luma.com/7guogbui). Fue un taller guiado de cuatro horas, no una competencia: un agente que paga por pistas con x402 en la red de prueba de Stellar.
+[Qué era el evento y qué hice](../eventos/2026-stellar-ai-lab-cusco/README.md)
 
-**Qué sirve para después:** el reto tenía una historia (el caso del choclo gigante) que hacía entendible una tecnología abstracta. Eso mismo necesita un pitch.
+Fue un taller guiado con ranking, no una hackatón. El agente pagó sus pistas, pero falló las dos acusaciones.
+
+- Ahorrar en información salió caro: cada acusación fallida costó más que las cuatro pistas juntas.
+- El reto tenía una historia que hacía entendible una tecnología abstracta. Eso mismo necesita un pitch.

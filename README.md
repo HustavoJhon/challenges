@@ -29,7 +29,7 @@ Requiere Node 22 o superior y [Claude Code](https://code.claude.com). `qrencode`
 
 | Año | Evento | Proyecto | Tecnología |
 |---|---|---|---|
-| 2026 | [Stellar AI Lab, Cusco](https://luma.com/7guogbui) (taller) | Agente que paga por pistas con x402 | JavaScript, Stellar |
+| 2026 | [Stellar AI Lab, Cusco](https://luma.com/7guogbui) (taller) | [Agente detective que paga por pistas](./eventos/2026-stellar-ai-lab-cusco/) (documentación) | JavaScript, Stellar |
 | 2026 | [Hackatón Global del Quipu](https://luma.com/20r90p2n) | [Kryvanta](./eventos/2026-hackaton-global-del-quipu/) (documentación) | Python, React |
 | 2024 | NASA Space Apps Challenge | [INTI Space](./Space%20Apps/INTI%20Space/) · [ver en línea](https://inti-space.vercel.app/) | HTML, CSS, JavaScript |
 | — | [Cusco Nakamoto Workshop](./Stacks/Cusco%20Nakamoto%20Workshop/) (taller) | Contratos inteligentes en Stacks | Clarity, TypeScript |
