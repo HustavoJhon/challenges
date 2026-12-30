@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller</title>
+<style>
+  :root { color-scheme: light dark; --fondo: light-dark(#f4f5f2, #161916); --caja: light-dark(#fff, #20251f);
+    --texto: light-dark(#1b211a, #e8ece5); --suave: light-dark(#5c6659, #a0aa9c); --linea: light-dark(#d5dad1, #394037); --accion: #1f6b45; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 44rem; padding: 1rem 1rem 3rem; background: var(--fondo); color: var(--texto); font: 1rem/1.5 system-ui, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  h1 { font-size: 1.15rem; margin: 0; overflow-wrap: anywhere; }
+  a { color: inherit; }
+  label { display: block; font-weight: 600; margin: 1rem 0 .3rem; }
+  input, textarea { width: 100%; padding: .75rem; border: 1px solid var(--linea); border-radius: 8px; background: var(--caja); color: inherit; font: inherit; }
+  textarea { min-height: 7rem; resize: vertical; }
+  button { padding: .8rem 1rem; border: 1px solid var(--linea); border-radius: 8px; background: var(--caja); color: inherit; font: inherit; font-weight: 600; }
+  button.principal { flex: 1; background: var(--accion); border-color: var(--accion); color: #fff; }
+  .fila { display: flex; gap: .6rem; margin-top: .7rem; }
+  #aviso { min-height: 1.5rem; margin: .5rem 0; color: var(--suave); }
+  iframe { width: 100%; height: 65vh; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
+  ol { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  li { padding: .8rem 0; border-top: 1px solid var(--linea); overflow-wrap: anywhere; }
+  li p { margin: .2rem 0; white-space: pre-wrap; }
+  .estado, .respuesta { color: var(--suave); }
+</style>
+<header><h1 id="evento">Taller</h1><nav><a href="/demo/" target="_blank">Demo</a> · <a href="/pitch/" target="_blank">Láminas</a></nav></header>
+<form id="f">
+  <label for="autor">Tu nombre</label>
+  <input id="autor" maxlength="40" autocomplete="given-name">
+  <label for="texto">¿Qué quieres cambiar?</label>
+  <textarea id="texto" maxlength="4000" required placeholder="Al tocar «Buscar», que muestre las tres farmacias más cercanas"></textarea>
+  <div class="fila"><button class="principal">Enviar pedido</button><button type="button" id="deshacer">Deshacer</button></div>
+</form>
+<p id="aviso" role="status">Puedes dictar con el micrófono del teclado.</p>
+<iframe id="vista" src="/demo/" title="Vista de la demo"></iframe>
+<ol id="lista"></ol>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let version;
+  try { $('autor').value = localStorage.autor ?? ''; } catch {}
+  async function enviar(ruta, datos = {}) {
+    const r = await fetch(ruta, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) });
+    const c = await r.json();
+    if (!r.ok) throw new Error(c.error);
+  }
+  $('f').onsubmit = async (e) => {
+    e.preventDefault();
+    try { localStorage.autor = $('autor').value; } catch {}
+    try {
+      await enviar('/pedido', { autor: $('autor').value, texto: $('texto').value });
+      $('texto').value = '';
+      $('aviso').textContent = 'Pedido enviado.';
+      actualizar();
+    } catch (err) { $('aviso').textContent = `No se envió: ${err.message}`; }
+  };
+  $('deshacer').onclick = async () => {
+    if (!confirm('¿Volver a como estaba antes del último pedido?')) return;
+    try { await enviar('/deshacer'); $('aviso').textContent = 'Se deshizo el último cambio.'; actualizar(); }
+    catch (err) { $('aviso').textContent = err.message; }
+  };
+  const parrafo = (clase, texto) => Object.assign(document.createElement('p'), { className: clase, textContent: texto });
+  async function actualizar() {
+    let e;
+    try { const r = await fetch('/estado'); if (!r.ok) throw 0; e = await r.json(); }
+    catch { $('aviso').textContent = 'Sin conexión con la laptop. Reintentando…'; return; }
+    if ($('aviso').textContent.startsWith('Sin conexión')) $('aviso').textContent = 'Conectado.';
+    $('evento').textContent = e.evento;
+    if (version && version !== e.version) $('vista').src = '/demo/?v=' + e.version;
+    version = e.version;
+    $('lista').replaceChildren(...e.pedidos.reverse().map((p) => {
+      const li = document.createElement('li');
+      li.append(parrafo('estado', `${p.autor} · ${p.estado}`), parrafo('', p.texto));
+      if (p.respuesta) li.append(parrafo('respuesta', p.respuesta));
+      return li;
+    }));
+  }
+  actualizar();
+  setInterval(actualizar, 2500);
+</script>
+</html>
