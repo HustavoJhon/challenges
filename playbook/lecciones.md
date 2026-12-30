@@ -4,7 +4,7 @@ Una entrada por evento, escrita la misma semana.
 
 ## Hackatón Global del Quipu 2026: Kryvanta
 
-[Evento](https://luma.com/20r90p2n) · [Bases](https://hackatonquipu.com/bases) · [Código](https://github.com/HustavoJhon/kryvanta)
+[Qué era el evento y qué hice](../eventos/2026-hackaton-global-del-quipu/README.md)
 
 **Qué se construyó:** API en Python, interfaz en React con diez secciones, vista 3D, asistente con IA, diez experimentos y tests. Unas 13 000 líneas.
 
