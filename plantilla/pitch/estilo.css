@@ -1,0 +1,15 @@
+:root { --fondo: #14251b; --texto: #f5f7f2; --suave: #b3c4b8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: system-ui, sans-serif; }
+section { display: none; min-height: 100dvh; padding: 10vh 8vw; flex-direction: column; justify-content: center; }
+section.activa { display: flex; }
+h1 { margin: 0; max-width: 16ch; font-size: clamp(2.5rem, 8vw, 8rem); line-height: 1.05; text-wrap: balance; }
+p { margin: 4vh 0 0; color: var(--suave); font-size: clamp(1.25rem, 2.5vw, 2.5rem); }
+a { color: inherit; }
+#reloj { position: fixed; right: 2rem; bottom: 1.5rem; color: var(--suave); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section { display: flex; height: 720px; min-height: 0; break-after: page; }
+  #reloj { display: none; }
+}

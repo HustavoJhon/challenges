@@ -1,0 +1,25 @@
+:root {
+  --fondo: #f3f5f1;
+  --texto: #18211b;
+  --suave: #566159;
+  --linea: #cbd3cb;
+  --accion: #1f6b45;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 1.125rem/1.5 system-ui, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: clamp(1.5rem, 6vw, 4rem) 1.25rem; }
+h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.25rem); line-height: 1.1; text-wrap: balance; }
+h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+h3 { margin: 0; font-size: 1.2rem; }
+.promesa { margin: .75rem 0 2.5rem; color: var(--suave); font-size: 1.25rem; }
+label { display: block; margin-bottom: .5rem; font-weight: 600; }
+textarea { width: 100%; padding: .9rem; border: 1px solid var(--linea); border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+button { width: 100%; margin-top: 1rem; padding: 1rem; border: 1px solid var(--accion); border-radius: 8px; background: var(--accion); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+button.secundario { background: transparent; color: var(--accion); }
+:focus-visible { outline: 3px solid var(--accion); outline-offset: 3px; }
+#paso-3:focus { outline: none; }
+progress { width: 100%; accent-color: var(--accion); }
+ol { margin: 0; padding: 0 0 0 1.5rem; }
+li { padding: .9rem 0 .9rem .4rem; border-top: 1px solid var(--linea); }
+li p { margin: .2rem 0 0; color: var(--suave); }
