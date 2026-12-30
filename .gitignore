@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Copias automáticas y conversación del taller (scripts/taller.mjs)
+.taller/
+
+# Repositorio propio, con su historial aparte
+hack0.dev/Stellar AI Lab/choclo-gigante/
